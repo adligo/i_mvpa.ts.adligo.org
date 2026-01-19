@@ -21,43 +21,26 @@
  */
 export interface I_Window {
   alert(message: string);
-  bindToRegistry(name: string, value: any,writable: boolean,enumerable: boolean, configurable: boolean );
-}
-
-
-export interface I_View {
-  get viewId(): string;
 }
 
 
 /**
- * This will provide / wrap the I_Window and other common static stuff for 
- * testing of view stuff, with out actuall calling / requiring the browser code.
+ * This interface trys to stay lean and not require a lot of methods for the 
+ * framework oblivious impelementations (i.e. defaultClientAppDiscovery.html).
+ * 
+ * However in most cases this will really be a I_ViewWithWindow.
  */
-export interface I_ViewCtx {
-  get window(): I_Window;
+export interface I_View {
+  get viewId(): string;
 }
 
-export interface I_ViewEvent {
-  /**
-   * This is the JavaScript event from the DOM
-   */
-  get event(): any;
-  /**
-   * A optional name for the type of the event, which allows
-   * fast case statements for presenters that handle multiple types of events
-   */
-  get name(): string;
-  /**
-   * The view / user interface that can be used by the presenter
-   * to manipulate the view with out knowing about the actual browser environment
-   * which allows seperation of concerns for testing.
-   */
-  get view(): I_View;
-  /**
-   * A convience to the view's id from the view method.
-   */
-  get viewId(): string;
+/**
+ * The more general stuff you might want to do with a view and the window.alert stuff.
+ * Also see the i_dialogs.mts interfaces for modal dialog style interactions.
+ * 
+ */
+export interface I_ViewWithWindow extends I_View {
+  get window(): I_Window;
 }
 
 /**
@@ -72,4 +55,23 @@ export interface I_Panel extends I_View {
  * and other things as components.  Panels are slightly larger sections of the view.
  */
 export interface I_Component extends I_View {
+}
+
+/**
+ * This is a interface for interacting with the window.registry included in;
+ * <a href="https://github.com/adligo/mvpa.ts.adligo.org/src/windowRegistry.mts" >windowRegistry.mts</a>.
+ * It wraps the DOM Window instance for test stubbing.
+ */
+export interface I_WindowRegistry {
+  bindToRegistry(name: string, value: any,writable: boolean,enumerable: boolean, configurable: boolean );
+}
+
+/**
+ *  This is a interface for interacting with the window.registry included in;
+  * <a href="https://github.com/adligo/mvpa.ts.adligo.org/src/windowRegistry.mts" >windowRegistry.mts</a>.
+ * This will provide / wrap the I_Window and other common static stuff for 
+ * testing of view stuff, with out actuall calling / requiring the browser code.
+ */
+export interface I_WindowRegistryCtx {
+  get window(): I_WindowRegistry;
 }

@@ -13,12 +13,20 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-import {I_ViewEvent} from "./i_view.mjs";
+import {I_ViewEvent} from "./i_events.mjs";
+import {I_View} from "./i_view.mjs";
 
 
 export interface I_Presenter {
   /**
-   * This is called 
+   * This is called after the sendViewEvent method converts/adapts the data
+   * to a easier to use format.  
    */
-  onViewEvent(event: I_ViewEvent);
+  onViewEvent<T>(event: I_ViewEvent<T>);
+  
+  /**
+   * This is called by the view when events occur and is sent to the presenter.
+   * The implementation of this is usually provided by the BasePresenter class, but may be overridden.
+   */
+  sendViewEvent(name: string, view: I_View, event: any);
 }

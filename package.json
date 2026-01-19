@@ -2,6 +2,10 @@
   "bin": {
     "i_clientApp.mjs": "./dist/i_clientApp.mjs",
     "i_clientApp.mts": "./src/i_clientApp.mts",
+    "i_dialogs.mjs": "./dist/i_dialogs.mjs",
+    "i_dialogs.mts": "./src/i_dialogs.mts",
+    "i_events.mjs": "./dist/i_events.mjs",
+    "i_events.mts": "./src/i_events.mts",
     "i_presenter.mjs": "./dist/i_presenter.mjs",
     "i_presenter.mts": "./src/i_presenter.mts",
     "i_view.mjs": "./dist/i_view.mjs",
