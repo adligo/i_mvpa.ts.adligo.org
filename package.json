@@ -1,0 +1,37 @@
+{
+  "bin": {
+    "i_clientApp.mjs": "./dist/i_clientApp.mjs",
+    "i_clientApp.mts": "./src/i_clientApp.mts",
+    "i_presenter.mjs": "./dist/i_presenter.mjs",
+    "i_presenter.mts": "./src/i_presenter.mts",
+    "i_view.mjs": "./dist/i_view.mjs",
+    "i_view.mts": "./src/i_view.mts"
+  },
+  "name": "i_mvpa.ts.adligo.org",
+  "version": "0.0.1",
+  "description": "",
+  "homepage": "https://github.com/adligo/i_mvpa.ts.adligo.org#readme",
+  "bugs": {
+    "url": "https://github.com/adligo/i_mvpa.ts.adligo.org/issues"
+  },
+  "dependencies": {
+    },
+    "devDependencies": {
+      "typescript": "^5.9.3"
+    },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adligo/i_mvpa.ts.adligo.org.git"
+  },
+  "scripts": {
+    "tests": "echo see mvpa_tests.ts.adligo.org",
+    "build": "tsc && slink -p",
+    "tsc": "tsc"
+  },
+  "license": "Apache-2.0",
+  "author": "Scott Morgan",
+  "sharedNodeModuleProjectSLinkEnvVar": ["MVPA_NODE_MODULE_SLINK"],
+  "sharedNodeModuleProjectSLinks": ["mvpa_group_deps.ts.adligo.org"],
+  "name": "@ts.adligo.org/i_mvpa",
+  "type": "module"
+}
